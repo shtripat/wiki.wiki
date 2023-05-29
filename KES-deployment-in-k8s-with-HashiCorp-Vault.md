@@ -243,18 +243,24 @@ myminio
 
 root@ubuntu-pod:/# mc ls myminio
 
-root@ubuntu-pod:/# mc mb myminio/test-bucket
-Bucket created successfully `myminio/test-bucket`.
+root@ubuntu-pod:/# mc mb myminio/encryptedbucket
+Bucket created successfully `myminio/encryptedbucket`.
+
+root@ubuntu-pod:/# mc admin kms key create myminio encrypted-bucket-key
+Created master key `encrypted-bucket-key` successfully
 
 root@ubuntu-pod:/# echo "Hello" >> file1.txt
 
-root@ubuntu-pod:/# mc cp file1.txt myminio/test-bucket
-/file1.txt:                            6 B / 6 B ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 303 B/s 0s
+root@ubuntu-pod:/# mc cp file1.txt myminio/encryptedbucket
+/file1.txt:                            6 B / 6 B ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 344 B/s 0sroot@ubuntu-pod:/# mc ls myminio/encryptedbucket
+[2023-05-29 10:25:01 UTC]     6B STANDARD file1.txt
 
-root@ubuntu-pod:/# mc ls myminio/test-bucket
-[2023-05-29 09:50:06 UTC]     6B STANDARD file1.txt
-
-root@ubuntu-pod:/# mc cat myminio/test-bucket/file1.txt
+root@ubuntu-pod:/# mc cat myminio/encryptedbucket/file1.txt
 Hello
-root@ubuntu-pod:/# 
+
+root@ubuntu-pod:/# mc admin kms key status myminio encrypted-bucket-key
+Key: encrypted-bucket-key
+   - Encryption ✔
+   - Decryption ✔
+
 ```
