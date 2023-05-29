@@ -181,3 +181,80 @@ myminio-pool-0-3   2/2     Running   4 (102m ago)   104m
 Your MinIO deployment with KES is up and running now :+1: 
 
 ### Verify
+Make sure all the MinIO tenant pods, KES pods and operator pods are up and running without any errors
+
+```
+$ kubectl get pods -n minio-operator                                                                                                                            NAME                              READY   STATUS    RESTARTS   AGE
+console-6459d44b76-fgwbt          1/1     Running   0          5h29m
+minio-operator-5668d46f98-9p2wm   1/1     Running   0          5h29m
+minio-operator-5668d46f98-pm98s   1/1     Running   0          5h29m
+
+$ kubectl get pods -n tenant-kms-encrypted
+NAME               READY   STATUS    RESTARTS       AGE
+myminio-kes-0      1/1     Running   0              116m
+myminio-kes-1      1/1     Running   0              116m
+myminio-pool-0-0   2/2     Running   0              113m
+myminio-pool-0-1   2/2     Running   0              114m
+myminio-pool-0-2   2/2     Running   3 (114m ago)   115m
+myminio-pool-0-3   2/2     Running   4 (114m ago)   116m
+
+$ k get pods -n default
+NAME         READY   STATUS    RESTARTS   AGE
+vault-0      1/1     Running   0          4h39m
+```
+
+Verify the `kes` pod logs with entries as below
+
+```
+$ kubectl logs myminio-kes-0 -n tenant-kms-encrypted                                                                                                            Copyright   MinIO, Inc.           https://min.io
+License     GNU AGPLv3            https://www.gnu.org/licenses/agpl-3.0.html
+Version     2023-04-18T19-36-09Z  linux/amd64
+
+KMS         Hashicorp Vault: http://vault.default.svc.cluster.local:8200
+Endpoints   https://127.0.0.1:7373
+            https://10.244.3.55:7373
+
+Admin       _                     [ disabled ]
+Mem Lock    off                   Failed to lock RAM pages. Consider granting CAP_IPC_LOCK
+
+{"time":"2023-05-29T07:51:31.333681336Z","request":{"ip":"10.244.1.47","path":"/v1/key/create/my-minio-key","identity":"f9daf353b4bb9bba772a369b621a258c9464322c85d1ac9d2aafd29afdb96ea6"},"response":{"code":400,"time":2871000}}
+{"time":"2023-05-29T07:51:32.191375099Z","request":{"ip":"10.244.3.54","path":"/v1/identity/self/describe","identity":"f9daf353b4bb9bba772a369b621a258c9464322c85d1ac9d2aafd29afdb96ea6"},"response":{"code":200,"time":18000}}
+{"time":"2023-05-29T07:51:32.191784146Z","request":{"ip":"10.244.3.54","path":"/v1/key/create/my-minio-key","identity":"f9daf353b4bb9bba772a369b621a258c9464322c85d1ac9d2aafd29afdb96ea6"},"response":{"code":400,"time":1739000}}
+{"time":"2023-05-29T07:52:01.890935905Z","request":{"ip":"10.244.3.54","path":"/v1/key/generate/my-minio-key","identity":"f9daf353b4bb9bba772a369b621a258c9464322c85d1ac9d2aafd29afdb96ea6"},"response":{"code":200,"time":1888000}}
+{"time":"2023-05-29T07:52:02.145905494Z","request":{"ip":"10.244.1.47","path":"/v1/key/generate/my-minio-key","identity":"f9daf353b4bb9bba772a369b621a258c9464322c85d1ac9d2aafd29afdb96ea6"},"response":{"code":200,"time":62000}}
+{"time":"2023-05-29T07:52:02.162627602Z","request":{"ip":"10.244.1.47","path":"/v1/key/generate/my-minio-key","identity":"f9daf353b4bb9bba772a369b621a258c9464322c85d1ac9d2aafd29afdb96ea6"},"response":{"code":200,"time":62000}}
+{"time":"2023-05-29T07:52:04.850766874Z","request":{"ip":"10.244.3.54","path":"/v1/key/decrypt/my-minio-key","identity":"f9daf353b4bb9bba772a369b621a258c9464322c85d1ac9d2aafd29afdb96ea6"},"response":{"code":200,"time":68000}}
+{"time":"2023-05-29T07:52:04.857285115Z","request":{"ip":"10.244.3.54","path":"/v1/key/decrypt/my-minio-key","identity":"f9daf353b4bb9bba772a369b621a258c9464322c85d1ac9d2aafd29afdb96ea6"},"response":{"code":200,"time":53000}}
+{"time":"2023-05-29T07:52:07.753077729Z","request":{"ip":"10.244.2.35","path":"/v1/identity/self/describe","identity":"f9daf353b4bb9bba772a369b621a258c9464322c85d1ac9d2aafd29afdb96ea6"},"response":{"code":200,"time":7000}}
+```
+
+Try creating sample bucket and load/retrieve objects from a debug pod which has `mc` installed
+
+```
+$ kubectl exec -it pod/ubuntu-pod -n default -- bash                                                                                                   
+
+root@ubuntu-pod:/# mc alias ls myminio
+myminio
+  URL       : https://myminio-pool-0-0.myminio-hl.tenant-kms-encrypted.svc.cluster.local:9000
+  AccessKey : minio
+  SecretKey : minio123
+  API       : s3v4
+  Path      : auto
+
+root@ubuntu-pod:/# mc ls myminio
+
+root@ubuntu-pod:/# mc mb myminio/test-bucket
+Bucket created successfully `myminio/test-bucket`.
+
+root@ubuntu-pod:/# echo "Hello" >> file1.txt
+
+root@ubuntu-pod:/# mc cp file1.txt myminio/test-bucket
+/file1.txt:                            6 B / 6 B ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 303 B/s 0s
+
+root@ubuntu-pod:/# mc ls myminio/test-bucket
+[2023-05-29 09:50:06 UTC]     6B STANDARD file1.txt
+
+root@ubuntu-pod:/# mc cat myminio/test-bucket/file1.txt
+Hello
+root@ubuntu-pod:/# 
+```
