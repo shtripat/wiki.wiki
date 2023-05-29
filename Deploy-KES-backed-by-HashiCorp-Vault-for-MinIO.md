@@ -263,4 +263,15 @@ Key: encrypted-bucket-key
    - Encryption ✔
    - Decryption ✔
 
+root@ubuntu-pod:/# mc stat myminio/encryptedbucket/file1.txt
+Name      : file1.txt
+Date      : 2023-05-29 10:25:01 UTC 
+Size      : 6 B    
+ETag      : 27e775e1a5d22463e4cd39f12ce14ea0 
+Type      : file 
+Metadata  :
+  Content-Type: text/plain 
+Encrypted :
+  X-Amz-Server-Side-Encryption               : aws:kms 
+  X-Amz-Server-Side-Encryption-Aws-Kms-Key-Id: arn:aws:kms:encrypted-bucket-key 
 ```
