@@ -133,9 +133,10 @@ $ kubectl get secret example-kc-initial-admin -o jsonpath='{.data.username}' | b
 $ kubectl get secret example-kc-initial-admin -o jsonpath='{.data.password}' | base64 --decode
 ```
 
-Step-7: Use port-forward to expose keycloak service and open keycloak admin console and loin using above creds from step-6
+Step-7: Use port-forward to expose keycloak service and open keycloak admin console and login using above creds from step-6
 
 ```
+kubectl port-forward svc/example-kc-service 8080:8080
 http://test.keycloak.org:8080/admin/master/console/
 ```
 
