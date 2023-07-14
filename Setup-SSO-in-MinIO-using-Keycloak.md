@@ -141,8 +141,11 @@ http://test.keycloak.org:8080/admin/master/console/
 ```
 
 Step-8: Create a new client say `my-client` with `Client authentication` = ON and `Service accounts roles` selected
+
 Step-9: Take a copy if client secret
+
 Step-10: Under `Service account roles` assign `default-roles-master` and `admin`
+
 Step-11: Get bearer token for the client to use curl coammnds
 
 ```
