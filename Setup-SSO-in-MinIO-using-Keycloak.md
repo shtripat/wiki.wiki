@@ -192,6 +192,7 @@ $ kubectl apply -k github.com/minio/operator/resources/\?ref\=v4.5.8
 ```
 
 Step-19: Use port-forward to access MinIO service and create an alias for the the same using `mc`
+
 Step-20: Use below command to set the openid identity for the MinIO instance
 
 ```
