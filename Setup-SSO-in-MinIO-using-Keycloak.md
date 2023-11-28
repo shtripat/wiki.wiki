@@ -150,11 +150,11 @@ http://test.keycloak.org:8080/admin/master/console/
 
 Step-9: Create a new client say `my-client` with `Client authentication` = ON and `Service accounts roles` selected
 
-Step-10: Take a copy if client secret
+Step-10: Take a copy of client secret
 
 Step-11: Under `Service account roles` assign `default-roles-master` and `admin`
 
-Step-12: Get bearer token for the client to use curl coammnds
+Step-12: Get bearer token for the client to use curl commands
 
 ```
 $ curl -k -d "client_id=my-client" -d "client_secret=Pl76p8mABWZdBrFjYX3TCIhrpXDEEbMp" -d "grant_type=client_credentials"   "http://test.keycloak.org:8080/realms/master/protocol/openid-connect/token"
