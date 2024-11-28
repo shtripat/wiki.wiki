@@ -2,6 +2,7 @@
 
 ## Step-1
 
+```bash
 docker pull quay.io/minio/aistor:RELEASE.2024-11-13T18-25-24Z
 docker tag quay.io/minio/aistor:RELEASE.2024-11-13T18-25-24Z localhost:5001/minio/aistor:RELEASE.2024-11-13T18-25-24Z
 docker push localhost:5001/minio/aistor:RELEASE.2024-11-13T18-25-24Z
@@ -41,6 +42,7 @@ docker push localhost:5001/minio/aistor/operator-sidecar:RELEASE.2024-11-12T19-4
 docker pull quay.io/minio/aistor/prompt:RELEASE.2024-11-12T20-37-35Z
 docker tag quay.io/minio/aistor/prompt:RELEASE.2024-11-12T20-37-35Z localhost:5001/minio/aistor/prompt:RELEASE.2024-11-12T20-37-35Z
 docker push localhost:5001/minio/aistor/prompt:RELEASE.2024-11-12T20-37-35Z
+```
 
 ## Step-2
 
