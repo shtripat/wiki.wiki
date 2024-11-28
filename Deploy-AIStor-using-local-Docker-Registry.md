@@ -188,6 +188,8 @@ data:
 EOF
 ```
 
+Source: https://kind.sigs.k8s.io/docs/user/local-registry/
+
 ## Step-3
 
 Deploy below crds.yaml to the cluster
