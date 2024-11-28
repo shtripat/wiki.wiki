@@ -2,50 +2,6 @@
 
 ## Step-1
 
-```bash
-docker pull quay.io/minio/aistor:RELEASE.2024-11-13T18-25-24Z
-docker tag quay.io/minio/aistor:RELEASE.2024-11-13T18-25-24Z localhost:5001/minio/aistor:RELEASE.2024-11-13T18-25-24Z
-docker push localhost:5001/minio/aistor:RELEASE.2024-11-13T18-25-24Z
-
-docker pull quay.io/minio/aistor/minio:RELEASE.2024-11-26T00-26-44Z
-docker tag quay.io/minio/aistor/minio:RELEASE.2024-11-26T00-26-44Z localhost:5001/minio/aistor/minio:RELEASE.2024-11-26T00-26-44Z
-docker push localhost:5001/minio/aistor/minio:RELEASE.2024-11-26T00-26-44Z
-
-docker pull quay.io/minio/aistor/minkms:RELEASE.2024-11-06T15-52-17Z
-docker tag quay.io/minio/aistor/minkms:RELEASE.2024-11-06T15-52-17Z localhost:5001/minio/aistor/minkms:RELEASE.2024-11-06T15-52-17Z
-docker push localhost:5001/minio/aistor/minkms:RELEASE.2024-11-06T15-52-17Z
-
-docker pull quay.io/minio/aistor/mincat:RELEASE.2024-11-11T00-54-08Z
-docker tag quay.io/minio/aistor/mincat:RELEASE.2024-11-11T00-54-08Z localhost:5001/minio/aistor/mincat:RELEASE.2024-11-11T00-54-08Z
-docker push localhost:5001/minio/aistor/mincat:RELEASE.2024-11-11T00-54-08Z
-
-docker pull quay.io/minio/aistor/mc:RELEASE.2024-11-26T00-50-31Z
-docker tag quay.io/minio/aistor/mc:RELEASE.2024-11-26T00-50-31Z localhost:5001/minio/aistor/mc:RELEASE.2024-11-26T00-50-31Z
-docker push localhost:5001/minio/aistor/mc:RELEASE.2024-11-26T00-50-31Z
-
-docker pull quay.io/minio/aistor/minwall:RELEASE.2024-11-01T19-53-30Z
-docker tag quay.io/minio/aistor/minwall:RELEASE.2024-11-01T19-53-30Z localhost:5001/minio/aistor/minwall:RELEASE.2024-11-01T19-53-30Z
-docker push localhost:5001/minio/aistor/minwall:RELEASE.2024-11-01T19-53-30Z
-
-docker pull quay.io/minio/aistor/observe:RELEASE.2024-11-09T01-26-45Z
-docker tag quay.io/minio/aistor/observe:RELEASE.2024-11-09T01-26-45Z localhost:5001/minio/aistor/observe:RELEASE.2024-11-09T01-26-45Z
-docker push  localhost:5001/minio/aistor/observe:RELEASE.2024-11-09T01-26-45Z
-
-docker pull quay.io/minio/aistor/operator:RELEASE.2024-11-13T09-02-52Z
-docker tag quay.io/minio/aistor/operator:RELEASE.2024-11-13T09-02-52Z localhost:5001/minio/aistor/operator:RELEASE.2024-11-13T09-02-52Z
-docker push localhost:5001/minio/aistor/operator:RELEASE.2024-11-13T09-02-52Z
-
-docker pull quay.io/minio/aistor/operator-sidecar:RELEASE.2024-11-12T19-47-18Z
-docker tag quay.io/minio/aistor/operator-sidecar:RELEASE.2024-11-12T19-47-18Z localhost:5001/minio/aistor/operator-sidecar:RELEASE.2024-11-12T19-47-18Z
-docker push localhost:5001/minio/aistor/operator-sidecar:RELEASE.2024-11-12T19-47-18Z
-
-docker pull quay.io/minio/aistor/prompt:RELEASE.2024-11-12T20-37-35Z
-docker tag quay.io/minio/aistor/prompt:RELEASE.2024-11-12T20-37-35Z localhost:5001/minio/aistor/prompt:RELEASE.2024-11-12T20-37-35Z
-docker push localhost:5001/minio/aistor/prompt:RELEASE.2024-11-12T20-37-35Z
-```
-
-## Step-2
-
 Create kind cluster using local Docker registry through below bash script
 
 ```bash
@@ -191,6 +147,52 @@ EOF
 ```
 
 Source: https://kind.sigs.k8s.io/docs/user/local-registry/
+
+## Step-2
+
+Download the images from quay.io, re-tag them and load to the local registry
+
+```bash
+docker pull quay.io/minio/aistor:RELEASE.2024-11-13T18-25-24Z
+docker tag quay.io/minio/aistor:RELEASE.2024-11-13T18-25-24Z localhost:5001/minio/aistor:RELEASE.2024-11-13T18-25-24Z
+docker push localhost:5001/minio/aistor:RELEASE.2024-11-13T18-25-24Z
+
+docker pull quay.io/minio/aistor/minio:RELEASE.2024-11-26T00-26-44Z
+docker tag quay.io/minio/aistor/minio:RELEASE.2024-11-26T00-26-44Z localhost:5001/minio/aistor/minio:RELEASE.2024-11-26T00-26-44Z
+docker push localhost:5001/minio/aistor/minio:RELEASE.2024-11-26T00-26-44Z
+
+docker pull quay.io/minio/aistor/minkms:RELEASE.2024-11-06T15-52-17Z
+docker tag quay.io/minio/aistor/minkms:RELEASE.2024-11-06T15-52-17Z localhost:5001/minio/aistor/minkms:RELEASE.2024-11-06T15-52-17Z
+docker push localhost:5001/minio/aistor/minkms:RELEASE.2024-11-06T15-52-17Z
+
+docker pull quay.io/minio/aistor/mincat:RELEASE.2024-11-11T00-54-08Z
+docker tag quay.io/minio/aistor/mincat:RELEASE.2024-11-11T00-54-08Z localhost:5001/minio/aistor/mincat:RELEASE.2024-11-11T00-54-08Z
+docker push localhost:5001/minio/aistor/mincat:RELEASE.2024-11-11T00-54-08Z
+
+docker pull quay.io/minio/aistor/mc:RELEASE.2024-11-26T00-50-31Z
+docker tag quay.io/minio/aistor/mc:RELEASE.2024-11-26T00-50-31Z localhost:5001/minio/aistor/mc:RELEASE.2024-11-26T00-50-31Z
+docker push localhost:5001/minio/aistor/mc:RELEASE.2024-11-26T00-50-31Z
+
+docker pull quay.io/minio/aistor/minwall:RELEASE.2024-11-01T19-53-30Z
+docker tag quay.io/minio/aistor/minwall:RELEASE.2024-11-01T19-53-30Z localhost:5001/minio/aistor/minwall:RELEASE.2024-11-01T19-53-30Z
+docker push localhost:5001/minio/aistor/minwall:RELEASE.2024-11-01T19-53-30Z
+
+docker pull quay.io/minio/aistor/observe:RELEASE.2024-11-09T01-26-45Z
+docker tag quay.io/minio/aistor/observe:RELEASE.2024-11-09T01-26-45Z localhost:5001/minio/aistor/observe:RELEASE.2024-11-09T01-26-45Z
+docker push  localhost:5001/minio/aistor/observe:RELEASE.2024-11-09T01-26-45Z
+
+docker pull quay.io/minio/aistor/operator:RELEASE.2024-11-13T09-02-52Z
+docker tag quay.io/minio/aistor/operator:RELEASE.2024-11-13T09-02-52Z localhost:5001/minio/aistor/operator:RELEASE.2024-11-13T09-02-52Z
+docker push localhost:5001/minio/aistor/operator:RELEASE.2024-11-13T09-02-52Z
+
+docker pull quay.io/minio/aistor/operator-sidecar:RELEASE.2024-11-12T19-47-18Z
+docker tag quay.io/minio/aistor/operator-sidecar:RELEASE.2024-11-12T19-47-18Z localhost:5001/minio/aistor/operator-sidecar:RELEASE.2024-11-12T19-47-18Z
+docker push localhost:5001/minio/aistor/operator-sidecar:RELEASE.2024-11-12T19-47-18Z
+
+docker pull quay.io/minio/aistor/prompt:RELEASE.2024-11-12T20-37-35Z
+docker tag quay.io/minio/aistor/prompt:RELEASE.2024-11-12T20-37-35Z localhost:5001/minio/aistor/prompt:RELEASE.2024-11-12T20-37-35Z
+docker push localhost:5001/minio/aistor/prompt:RELEASE.2024-11-12T20-37-35Z
+```
 
 ## Step-3
 
