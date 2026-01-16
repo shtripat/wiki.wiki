@@ -438,8 +438,10 @@ df = table.scan().to_pandas()
 print(f"Row count: {len(df)}")
 print(df.head(20))
 ```
-Step-15: Run the Step-14 python code and you should see below output
-```
+
+**Step-15**: Run the Step-14 python code and you should see below output
+
+```sh
 === Namespaces ===
 [('analytics',)]
 
@@ -476,4 +478,5 @@ Row count: 9
 7   4         Diana  340.00     True            None      None
 8   5           Eve  290.50    False            None      None
 ```
+
 See that this data matches exactly the one from Step-6 output while loading data
