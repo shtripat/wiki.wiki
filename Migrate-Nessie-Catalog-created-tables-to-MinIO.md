@@ -1,7 +1,9 @@
 This document covers steps to be followed for testing migration of Nessie catalog to MinIO AIStor tables
 
 **Step-1**: Make sure all the dependencies are installed using `pip install "pyiceberg[s3fs,pyarrow,nessie]"`
+
 **Step-2**: Create a local application.properties for Nessie with below content
+
 ```text
 # Version store
 nessie.version.store.type=IN_MEMORY
@@ -25,7 +27,9 @@ nessie.catalog.service.s3.default-options.access-key=urn:nessie-secret:quarkus:m
 minio-creds.name=minioadmin
 minio-creds.secret=minioadmin
 ```
+
 **Step-3**: Create below docker compose file for deploying Nessie and MinIO
+
 ```yaml
 version: '3.8'
 services:
@@ -78,8 +82,11 @@ networks:
   iceberg-net:
     driver: bridge
 ```
+
 **Step-4**: Start the dockewr compose using `docker compose up`
+
 **Step-5**: Create below python source to user Nessie catalog to create table and load some data to it
+
 ```python
 from pyiceberg.catalog import load_catalog
 from pyiceberg.schema import Schema
@@ -282,27 +289,38 @@ print(table.scan().to_arrow().to_pandas())
 # ============================================
 # catalog.drop_table("analytics.orders")
 ```
-Step-6: Run Step-5 python code to load data to tabel
-Step-7: You can verify the tables and their data in MinIO using CLI tool `mc`. Use enterprise version of `mc` for the same
+
+**Step-6**: Run Step-5 python code to load data to tabel
+
+**Step-7**: You can verify the tables and their data in MinIO using CLI tool `mc`. Use enterprise version of `mc` for the same
+
 ```sh
 mc alias set m1 http://localhost:9000 minioadmin minioadmin
 mc ls m1
 mc ls m1/iceberg-warehouse/
 mc ls m1/iceberg-warehouse/analytics/
 ```
+
 **Step-8**: Now we are sure that using Nessie catalog we have created table and loaded data to the tables
+
 **Step-9**: Use `mc` to create warehouse with option `--upgrade-existing` so that we can migrate catalog to MinIO
+
 ```sh
 $ mc table warehouse create --upgrade-existing m1 iceberg-warehouse
 Warehouse `iceberg-warehouse` created successfully.
 ```
 This has created the warehouse in MinIO for tables migration.
+
 **Step-10**: Clone the iceberg-migrator tool repo https://github.com/twuebi/iceberg-catalog-migrator and build the executable JAR from this using command `./gradlew build -x test`
+
 **Step-11**: Use below dry-run command to make sure its able to migrate tables
+
 ```sh
 AWS_REGION=us-east-1 java -jar cli/build/libs/iceberg-catalog-migrator-cli-0.3.1-SNAPSHOT.jar migrate     --source-catalog-type REST     --source-catalog-properties uri=http://localhost:19120/iceberg/main,warehouse=warehouse     --target-catalog-type REST     --target-catalog-properties uri=http://localhost:9000/_iceberg/,warehouse=iceberg-warehouse,rest.sigv4-enabled=true,rest.signing-name=s3tables,rest.signing-region=us-east-1,rest.access-key-id=minioadmin,rest.secret-access-key=minioadmin,s3.endpoint=http://localhost:9000,s3.access-key-id=minioadmin,s3.secret-access-key=minioadmin,s3.region=us-east-1,s3.path-style-access=true     --dry-run --stacktrace
 ```
+
 This should show output something like
+
 ```sh
 WARN  - User has not specified the table identifiers. Will be selecting all the tables from all the namespaces from the source catalog.
 INFO  - Configured source catalog: SOURCE_CATALOG_REST
@@ -315,11 +333,14 @@ INFO  - Details:
 Identified these tables for migration by dry-run:
 [analytics.orders]
 ```
+
 **Step-12**: Now you are sure that migrator tool is able to find tables for migration. Lets run below command for actual migration (basically remove --dry-run flag)
+
 ```sh
 AWS_REGION=us-east-1 java -jar cli/build/libs/iceberg-catalog-migrator-cli-0.3.1-SNAPSHOT.jar migrate     --source-catalog-type REST     --source-catalog-properties uri=http://localhost:19120/iceberg/main,warehouse=warehouse     --target-catalog-type REST     --target-catalog-properties uri=http://localhost:9000/_iceberg/,warehouse=iceberg-warehouse,rest.sigv4-enabled=true,rest.signing-name=s3tables,rest.signing-region=us-east-1,rest.access-key-id=minioadmin,rest.secret-access-key=minioadmin,s3.endpoint=http://localhost:9000,s3.access-key-id=minioadmin,s3.secret-access-key=minioadmin,s3.region=us-east-1,s3.path-style-access=true     --stacktrace
 ```
 This should show output like
+
 ```sh
 WARN  - User has not specified the table identifiers. Will be selecting all the tables from all the namespaces from the source catalog.
 INFO  - Configured source catalog: SOURCE_CATALOG_REST
@@ -345,7 +366,9 @@ INFO  - Details:
 INFO  - Successfully migrated these tables:
 [analytics.orders]
 ```
+
 **Step-13**: Now migration has happened. You can verify warehouse, namespave, tables etc listing using `mc`
+
 ```sh
 $ mc table warehouse list m1                                                                                           1 
 iceberg-warehouse
@@ -354,7 +377,9 @@ analytics
 $ mc table list m1 iceberg-warehouse analytics
 orders
 ```
+
 **Step-14**: Create below python client to load the table from MinIO catalog and show the content
+
 ```python
 #!/usr/bin/env python3
 """Verify migrated Iceberg table in MinIO catalog."""
