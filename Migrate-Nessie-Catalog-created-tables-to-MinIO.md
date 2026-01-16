@@ -83,7 +83,7 @@ networks:
     driver: bridge
 ```
 
-**Step-4**: Start the dockewr compose using `docker compose up`
+**Step-4**: Start the docker compose using `docker compose up`
 
 **Step-5**: Create below python source to user Nessie catalog to create table and load some data to it
 
@@ -367,7 +367,7 @@ INFO  - Successfully migrated these tables:
 [analytics.orders]
 ```
 
-**Step-13**: Now migration has happened. You can verify warehouse, namespave, tables etc listing using `mc`
+**Step-13**: Now migration has happened. You can verify warehouse, namespace, tables etc listing using `mc`
 
 ```sh
 $ mc table warehouse list m1                                                                                           1 
