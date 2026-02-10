@@ -85,7 +85,7 @@ networks:
 
 **Step-4**: Start the docker compose using `docker compose up`
 
-**Step-5**: Create below python source to user Nessie catalog to create table and load some data to it
+**Step-5**: Create below python source to use Nessie catalog to create table and load some data to it
 
 ```python
 from pyiceberg.catalog import load_catalog
