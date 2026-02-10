@@ -290,7 +290,7 @@ print(table.scan().to_arrow().to_pandas())
 # catalog.drop_table("analytics.orders")
 ```
 
-**Step-6**: Run Step-5 python code to load data to tabel
+**Step-6**: Run Step-5 python code to load data to table
 
 **Step-7**: You can verify the tables and their data in MinIO using CLI tool `mc`. Use enterprise version of `mc` for the same
 
